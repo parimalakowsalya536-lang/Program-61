@@ -1,0 +1,29 @@
+from collections import deque
+
+class Solution:
+    # Note the capital 'L' and 'V' to match the platform's expectations
+    def LeftView(self, root):
+        if not root:
+            return []
+        
+        result = []
+        queue = deque([root])
+        
+        while queue:
+            # Number of nodes at the current level
+            level_size = len(queue)
+            
+            for i in range(level_size):
+                curr_node = queue.popleft()
+                
+                # The first node of each level is our 'Left View'
+                if i == 0:
+                    result.append(curr_node.data)
+                
+                # Standard BFS: push children to the queue
+                if curr_node.left:
+                    queue.append(curr_node.left)
+                if curr_node.right:
+                    queue.append(curr_node.right)
+                    
+        return result
